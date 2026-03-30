@@ -1,0 +1,9 @@
+{
+  "name": "@gennexa/web",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "echo 'Web dev server placeholder'",
+    "build": "echo 'Web build placeholder'",
+    "test": "echo 'Web tests placeholder'"
+  }
+}
