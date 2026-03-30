@@ -1,9 +1,22 @@
 {
   "name": "@gennexa/web",
   "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "dev": "echo 'Web dev server placeholder'",
-    "build": "echo 'Web build placeholder'",
-    "test": "echo 'Web tests placeholder'"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "echo 'Tests not configured yet'"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.14.0",
+    "zustand": "^4.3.9"
+  },
+  "devDependencies": {
+    "vite": "^4.4.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "typescript": "^5.0.0"
   }
 }
