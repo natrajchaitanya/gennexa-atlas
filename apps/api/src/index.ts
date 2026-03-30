@@ -1,5 +1,9 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import adminTenantsRouter from './routes/admin-tenants';
+import usageRouter from './routes/usage';
+import complianceRouter from './routes/compliance';
+import billingRouter from './routes/billing';
 
 dotenv.config({ path: '.env.local' });
 
@@ -8,10 +12,11 @@ const PORT = process.env.API_PORT || 3000;
 
 app.use(express.json());
 
+// Health checks
 app.get('/health', (req, res) => {
   res.status(200).json({
     success: true,
-    data: { status: 'ok', version: '0.1.0' },
+    data: { status: 'ok', version: '0.2.0', phase: '0.5' },
     meta: null,
     error: null,
     request_id: `req_${Date.now()}`
@@ -28,6 +33,13 @@ app.get('/ready', (req, res) => {
   });
 });
 
+// Phase 0.5 routes
+app.use('/admin/tenants', adminTenantsRouter);
+app.use('/usage', usageRouter);
+app.use('/compliance', complianceRouter);
+app.use('/billing', billingRouter);
+
+// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -38,6 +50,7 @@ app.use((req, res) => {
   });
 });
 
+// Error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error('Error:', err);
   res.status(500).json({
@@ -50,7 +63,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 });
 
 app.listen(PORT, () => {
-  console.log(`✅ API running on http://localhost:${PORT}`);
+  console.log(`API running on http://localhost:${PORT}`);
 });
 
 export default app;
