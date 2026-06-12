@@ -1,0 +1,13 @@
+{
+  "model": "fable",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/atlas_guard.py\"" }
+        ]
+      }
+    ]
+  }
+}
