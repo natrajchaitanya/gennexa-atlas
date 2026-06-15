@@ -7,7 +7,7 @@ description: >
   every claim against its source. Returns VERIFIED or DISPUTED.
 tools: Read, Glob, Grep, Bash
 disallowedTools: Write, Edit
-model: fable
+model: opus
 memory: project
 color: orange
 ---

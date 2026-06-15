@@ -6,7 +6,7 @@ description: >
   the plan step, runs tests, and returns APPROVED or REJECTED.
 tools: Read, Glob, Grep, Bash
 disallowedTools: Write, Edit
-model: fable
+model: opus
 memory: project
 color: red
 ---

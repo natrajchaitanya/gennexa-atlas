@@ -16,8 +16,11 @@
 ## Workflow doctrine
 Gennexa standard: `/ultraplan` before non-trivial work; one task per `implementer`
 dispatch; `/stage-gate` with qa-auditor veto + fact-verifier on data claims;
-sequential by default; scrum log per stage. Main session: fable. Implementation:
-sonnet. Because Atlas is early-stage, every plan's RISKS section must call out
+sequential by default; scrum log per stage. Main session: **opus** (Opus 4.8).
+Implementation: sonnet. Fable is OPTIONAL — invoke `--model fable` per-task only
+when available and the reasoning depth justifies its $10/$50 cost, never as a
+standing default (offline since 2026-06-12; a standing pin burns cost in long
+sessions). Because Atlas is early-stage, every plan's RISKS section must call out
 decisions that will be expensive to reverse (schema shapes, tenancy model, auth).
 
 ## Environment facts (verified 2026-06-12)
