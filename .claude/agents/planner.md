@@ -5,7 +5,7 @@ description: >
   multi-file changes, bug batches, migrations, refactors. Produces a sequenced,
   gate-ready execution plan. Do not use for one-line fixes in a known file.
 tools: Read, Glob, Grep, Bash
-model: fable
+model: opus
 permissionMode: plan
 memory: project
 color: purple
