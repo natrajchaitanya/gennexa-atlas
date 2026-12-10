@@ -1,3 +1,5 @@
+> **Archived 2026-12-10.** Phase 0 setup notes (Phase 0 is complete). Kept for history only; do not plan or build from them.
+
 # PHASE 0 — THURSDAY + FRIDAY: INTEGRATIONS & CI/CD
 
 ## THURSDAY: INTEGRATIONS (Day 4)

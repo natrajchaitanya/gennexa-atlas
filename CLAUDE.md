@@ -6,8 +6,9 @@
 
 ## Hard rules
 1. **Null over wrong; never fabricate data.** Financial/inventory modules demand it.
-2. **All persistence via Drizzle.** No in-memory storage masquerading as a repo —
-   the BUG-SAVE failure in BreadBerry must never be repeated here.
+2. **All persistence goes to Postgres** (Supabase client + raw SQL; Atlas has no ORM).
+   No in-memory storage masquerading as a repo — the BUG-SAVE failure in BreadBerry
+   must never be repeated here.
 3. **India-first invariants from day one:** GST fields, INR as base currency
    (paise-integer storage, never floats for money), Indian fiscal year (Apr–Mar)
    wherever periods exist.
@@ -31,7 +32,7 @@ decisions that will be expensive to reverse (schema shapes, tenancy model, auth)
   - `apps/web` — React 18 + Vite + Tailwind frontend
   - `packages/*` — shared libs
   - `supabase/` — `config.toml`, `migrations/` (numbered SQL), `seed.sql`
-  - `docs/`
+  - `docs/` — indexed in `docs/README.md` (Phase 0 notes are in `docs/archive/`)
 - **DB:** Supabase (PostgreSQL) — **no ORM**, raw SQL with Supabase-generated types.
   Two projects: `atlas-main` + INSERT-only `atlas-vault`. Local dev: `supabase start`
   (uses `supabase/config.toml`); or the hosted projects via service-role key.
