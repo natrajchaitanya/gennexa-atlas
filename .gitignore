@@ -9,3 +9,6 @@ build/
 .vscode/
 .idea/
 coverage/
+
+# Supabase CLI cache
+supabase/.temp/
